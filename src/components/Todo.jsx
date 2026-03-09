@@ -7,7 +7,7 @@ const setnewarr = props.setnewarr
 function handledelete(deleteid){
 
    const temparr = newarr.filter((item)=>{
-       if(item.id==deleteid){
+       if(item.id===deleteid){
         return false
        }
 

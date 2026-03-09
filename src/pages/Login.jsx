@@ -11,7 +11,6 @@ import { useNavigate } from "react-router-dom"
   const[pname,setpname] = useState(true)
 
   const rname = props.rname
-  const setrname = props.setrname
    const navigate = useNavigate()
 
 
