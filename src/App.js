@@ -30,8 +30,7 @@ const App = ()=>{
 </Routes>
 
 </BrowserRouter>
-    
-    
+  
     
     </>)
 

@@ -6,7 +6,8 @@ const Signup = (props)=>{
 
  const[eusername,seteusername] = useState("")
   const[epassword,setpassword] = useState("")
-
+const[cpassword,setcpassword] = useState("")
+const[warn,setwarn] = useState(false)
 
   const rname = props.rname
   const setrname = props.setrname
@@ -25,11 +26,22 @@ const password = (evt)=>{
   setpassword(evt.target.value)
 }
 
+const confirm = (evt)=>{
+
+  setcpassword(evt.target.value)
+
+}
+
 
 const adduser = ()=>{
-
+if(epassword===cpassword){
   setrname([...rname,{username: eusername,password:epassword}])
-  navigate("/")
+  navigate("/")}
+
+  else{
+    setwarn(true)
+
+  }
 
 }
 
@@ -42,7 +54,7 @@ const adduser = ()=>{
         <div className="bg-black p-10">
             <div className="bg-white p-10 border rounded-md">
                 <h1 className="font-medium text-2xl">Hey Hi!</h1>
-                <p>I help you managed you activities after you login:)</p>
+               {warn?<p className="text-red-500">Mismatch detected — please check your passwords.</p>:<p>Sign up here:)</p>} 
 
 <div>
                 <input type="text"  placeholder="username" className="border my-2 rounded-md p-2" onChange={username} />
@@ -58,7 +70,7 @@ const adduser = ()=>{
 
                    <div>
 
-                  <input type="text"  placeholder=" confirm password" className="border my-2 rounded-md p-2"/>
+                  <input type="text"  placeholder=" confirm password" className="border my-2 rounded-md p-2" onChange={confirm}/>
 
                   </div>
 
